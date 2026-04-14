@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - GrowthLinks</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-body">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h2>GrowthLinks</h2>
+            <span class="badge">Admin</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="clients">
+                <i class="fas fa-users"></i>
+                <span>Clients</span>
+            </a>
+            <a href="#" class="nav-item" data-section="errors">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span>System Health</span>
+                <span id="errorBadge" class="nav-badge">0</span>
+            </a>
+            <a href="#" class="nav-item" data-section="analytics">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="content-header">
+            <h1>Client Management</h1>
+            <button id="inviteBtn" class="btn btn-primary">
+                <i class="fas fa-plus"></i>
+                Invite Client
+            </button>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #e0e7ff; color: #4f46e5;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="totalClients">0</h3>
+                    <p>Total Clients</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #dcfce7; color: #16a34a;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="activeClients">0</h3>
+                    <p>Active</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fef3c7; color: #d97706;">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="topClients">0</h3>
+                    <p>Top Clients</p>
+                </div>
+            </div>
+            <div class="stat-card urgent" id="errorStatCard" style="display: none;">
+                <div class="stat-icon" style="background: #fee2e2; color: #dc2626;">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h3 id="activeErrors">0</h3>
+                    <p>Active Issues</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchClients" placeholder="Search clients...">
+            </div>
+            <select id="filterNiche" class="filter-select">
+                <option value="">All Niches</option>
+                <option value="Ecommerce">Ecommerce</option>
+                <option value="SaaS">SaaS</option>
+                <option value="Agency">Agency</option>
+                <option value="Retail">Retail</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Other">Other</option>
+            </select>
+            <select id="filterTier" class="filter-select">
+                <option value="">All Tiers</option>
+                <option value="Starter">Starter</option>
+                <option value="Growth">Growth</option>
+                <option value="Scale">Scale</option>
+            </select>
+        </div>
+
+        <!-- Clients Table -->
+        <div class="table-container">
+            <table class="data-table" id="clientsTable">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <th>Business</th>
+                        <th>Contact</th>
+                        <th>Niche</th>
+                        <th>Tier</th>
+                        <th>Status</th>
+                        <th>Website Edits</th>
+                        <th>Automation Edits</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="clientsTableBody">
+                    <!-- Populated by JS -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Invite Client Modal -->
+    <div id="inviteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Invite New Client</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="inviteForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inviteName">Full Name *</label>
+                        <input type="text" id="inviteName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inviteBusiness">Business Name *</label>
+                        <input type="text" id="inviteBusiness" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inviteEmail">Email *</label>
+                        <input type="email" id="inviteEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="invitePhone">Phone Number</label>
+                        <input type="tel" id="invitePhone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inviteNiche">Niche *</label>
+                        <select id="inviteNiche" required>
+                            <option value="">Select Niche</option>
+                            <option value="Ecommerce">Ecommerce</option>
+                            <option value="SaaS">SaaS</option>
+                            <option value="Agency">Agency</option>
+                            <option value="Retail">Retail</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="inviteWebsite">Current Website URL</label>
+                        <input type="url" id="inviteWebsite" placeholder="https://">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="inviteTier">Subscription Tier *</label>
+                    <select id="inviteTier" required>
+                        <option value="Starter">Starter</option>
+                        <option value="Growth" selected>Growth</option>
+                        <option value="Scale">Scale</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="inviteNotes">Admin Notes</label>
+                    <textarea id="inviteNotes" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Send Invitation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Client Detail Modal -->
+    <div id="clientModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="clientModalTitle">Client Details</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div id="clientModalBody" class="modal-body">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Center Modal -->
+    <div id="errorModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>System Health & Error Reports</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="error-dashboard">
+                <div class="error-stats">
+                    <div class="error-stat urgent">
+                        <span class="error-count" id="urgentErrors">0</span>
+                        <span class="error-label">Urgent</span>
+                    </div>
+                    <div class="error-stat warning">
+                        <span class="error-count" id="warningErrors">0</span>
+                        <span class="error-label">Warnings</span>
+                    </div>
+                    <div class="error-stat resolved">
+                        <span class="error-count" id="resolvedErrors">0</span>
+                        <span class="error-label">Resolved Today</span>
+                    </div>
+                </div>
+                <div class="error-list" id="errorList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

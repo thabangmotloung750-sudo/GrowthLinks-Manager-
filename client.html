@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - GrowthLinks</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="client-body">
+    <!-- Sidebar -->
+    <aside class="sidebar sidebar-client">
+        <div class="sidebar-header">
+            <h2 id="clientBusinessName">Your Business</h2>
+            <span id="clientTier" class="badge">Starter</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-manager="website">
+                <i class="fas fa-globe"></i>
+                <span>Website Manager</span>
+                <span id="websiteEditBadge" class="nav-badge">1</span>
+            </a>
+            <a href="#" class="nav-item" data-manager="automation">
+                <i class="fas fa-cogs"></i>
+                <span>Automation Manager</span>
+                <span id="automationEditBadge" class="nav-badge">1</span>
+            </a>
+            <a href="#" class="nav-item" data-manager="content">
+                <i class="fas fa-pen-fancy"></i>
+                <span>Content Creator</span>
+                <span class="nav-badge unlimited">∞</span>
+            </a>
+            <a href="#" class="nav-item" data-manager="payment">
+                <i class="fas fa-credit-card"></i>
+                <span>Payment Manager</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="client-info">
+                <p id="clientName">Loading...</p>
+                <small id="clientEmail">...</small>
+            </div>
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-container">
+        <!-- Chat Header -->
+        <header class="chat-header">
+            <div class="chat-title">
+                <i id="managerIcon" class="fas fa-globe"></i>
+                <div>
+                    <h2 id="managerTitle">Website Manager</h2>
+                    <p id="managerSubtitle">Request website builds and edits</p>
+                </div>
+            </div>
+            <div class="chat-actions">
+                <button id="viewHistoryBtn" class="btn btn-icon" title="View History">
+                    <i class="fas fa-history"></i>
+                </button>
+                <button id="helpBtn" class="btn btn-icon" title="Help">
+                    <i class="fas fa-question-circle"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Messages Area -->
+        <div id="messagesContainer" class="messages-container">
+            <!-- Welcome Message -->
+            <div class="message system-message">
+                <div class="message-content">
+                    <p>Welcome to your Website Manager. How can we help you today?</p>
+                    <div class="quick-actions">
+                        <button class="quick-btn" onclick="sendQuickMessage('I need a new website')">I need a new website</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('I want to edit my current site')">Edit current site</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('Check my edit limits')">Check edit limits</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Typing Indicator -->
+        <div id="typingIndicator" class="typing-indicator hidden">
+            <div class="typing-bubble">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <span class="typing-text">Digital team is typing...</span>
+        </div>
+
+        <!-- Input Area -->
+        <div class="chat-input-container">
+            <div class="chat-input-wrapper">
+                <textarea 
+                    id="messageInput" 
+                    class="chat-input" 
+                    placeholder="Type your request..."
+                    rows="1"
+                ></textarea>
+                <button id="sendBtn" class="btn btn-primary btn-send">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="input-hints">
+                <span>Press Enter to send</span>
+                <span id="editCounter" class="edit-counter"></span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Preview Changes</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="previewContent" class="preview-box">
+                    <!-- Preview content populated by JS -->
+                </div>
+                <div class="confirmation-box">
+                    <p class="confirmation-text">By continuing, you agree that this is a paid service and may take time to complete.</p>
+                    <div class="modal-actions">
+                        <button id="rejectBtn" class="btn btn-secondary">Cancel</button>
+                        <button id="approveBtn" class="btn btn-primary">Approve Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Modal (for automation requirements) -->
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Automation Requirements</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Please provide the following information for your automation:</p>
+                <form id="requirementsForm" class="modal-form">
+                    <div class="form-group">
+                        <label>Trigger Platform</label>
+                        <input type="text" placeholder="e.g., Facebook Lead Ads">
+                    </div>
+                    <div class="form-group">
+                        <label>Action Platform</label>
+                        <input type="text" placeholder="e.g., Gmail, Slack, CRM">
+                    </div>
+                    <div class="form-group">
+                        <label>Specific Requirements</label>
+                        <textarea rows="4" placeholder="Describe what you want the automation to do..."></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary modal-close-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Submit Requirements</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Info Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Subscription Details</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="payment-info">
+                    <div class="info-row">
+                        <span>Current Plan</span>
+                        <strong id="paymentTier">Growth</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Billing Cycle</span>
+                        <strong id="paymentCycle">Monthly</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Next Renewal</span>
+                        <strong id="paymentRenewal">May 15, 2026</strong>
+                    </div>
+                    <div class="info-row highlight">
+                        <span>Website Edits Available</span>
+                        <strong id="paymentWebsiteEdits">2 of 3</strong>
+                    </div>
+                    <div class="info-row highlight">
+                        <span>Automation Edits Available</span>
+                        <strong id="paymentAutomationEdits">3 of 3</strong>
+                    </div>
+                </div>
+                <div class="upgrade-box">
+                    <h3>Annual Billing</h3>
+                    <p>Switch to annual billing and save 20%</p>
+                    <button class="btn btn-secondary" disabled>Contact Admin to Switch</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/client.js"></script>
+</body>
+</html>
